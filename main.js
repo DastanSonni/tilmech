@@ -1,6 +1,8 @@
 import { BRANDS, buildMessage, whatsappUrl } from './message.js'
 
 const $ = (s) => document.querySelector(s)
+const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches
+document.documentElement.classList.add('js')
 
 // Экран: китайский слой — копия русского с текстами из data-zh
 const screen = $('#screen')
@@ -17,12 +19,13 @@ const setWipe = (v) => {
   wipe.value = v
   screen.style.setProperty('--x', `${v}%`)
   wipe.setAttribute('aria-valuetext', `Переведено ${Math.round(v)}%`)
+  $('#hint').textContent = v > 97 ? 'Готово. Так же будет и в вашей машине' : 'Потяните по экрану, чтобы перевести его'
 }
 let frame
 wipe.addEventListener('input', () => { cancelAnimationFrame(frame); setWipe(wipe.value) })
 wipe.addEventListener('pointerdown', () => cancelAnimationFrame(frame))
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (motion) {
   let start
   setWipe(0)
   const step = (now) => {
@@ -36,6 +39,16 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 // Шапка получает фон, когда до неё доходит заголовок
 new IntersectionObserver(([e]) => $('.top').classList.toggle('solid', e.intersectionRatio < 1), { rootMargin: '-72px 0px 0px', threshold: 1 }).observe($('h1'))
+
+// Этапы появляются один раз, когда список виден
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return
+  e.target.classList.add('in')
+  io.disconnect()
+}, { threshold: 0.25 }).observe($('.steps ol'))
+
+// Горы: без WebGL, при экономии трафика или движения остаётся обычная картинка
+if (motion && !navigator.connection?.saveData) import('./peaks.js').then(({ startPeaks }) => startPeaks($('.peaks'))).catch(() => {})
 
 // Заявка
 const form = $('#form')

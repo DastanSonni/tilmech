@@ -42,25 +42,26 @@
 <a class="skip" href="#services">Перейти к услугам</a>
 
 <header class="top">
-  <a class="logo" href="#main" aria-label="Tilmech, в начало страницы"><img src="assets/logo-light.svg" alt="" width="148" height="37"></a>
+  <a class="logo" href="#main" aria-label="Tilmech, в начало страницы"><img src="assets/logo-light.svg" alt="" width="136" height="34"></a>
   <nav aria-label="Разделы">
     <a href="#services">Услуги</a>
     <a href="#brands">Марки</a>
     <a href="#steps">Как проходит</a>
     <a href="#faq">Вопросы</a>
   </nav>
-  <a class="btn btn-light btn-small" href="#request">Записаться</a>
+  <a class="btn btn-ghost" href="#request">Записаться</a>
 </header>
 
 <main id="main">
   <section class="hero">
-    <div class="hero-text">
+    <canvas class="peaks" aria-hidden="true"></canvas>
+    <div class="hero-text grid">
       <h1>Ваша машина заговорит по-русски</h1>
-      <p>Русифицируем Changan и Li Auto (Lixiang) в Бишкеке: меню, голосовой помощник, аккаунт и связь.</p>
+      <p class="lead">Русифицируем Changan и Li Auto (Lixiang) в Бишкеке: меню, голосовой помощник, аккаунт и связь.</p>
       <a class="btn btn-light" href="#request">Записать машину</a>
     </div>
 
-    <div class="cabin">
+    <div class="cabin grid">
       <svg class="wheel" viewBox="0 0 600 600" aria-hidden="true">
         <defs>
           <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4650"/><stop offset=".35" stop-color="#2b1218"/><stop offset="1" stop-color="#0f0609"/></linearGradient>
@@ -68,9 +69,9 @@
         </defs>
         <path d="M50 282C130 276 190 262 226 246H374C410 262 470 276 550 282V326C470 330 410 340 380 366H220C190 340 130 330 50 326Z" fill="url(#hub)"/>
         <rect x="222" y="224" width="156" height="150" rx="46" fill="url(#hub)" stroke="#5a303a" stroke-width="1.5"/>
-        <g transform="translate(272 268) scale(.88)" fill="#a5808a"><path d="M5 10L37 10L32 21L5 21ZM42 10L59 10L59 21L37 21ZM27 27L31 27L28.5 56L13 56ZM33 27L37 27L51 56L35.5 56Z"/></g>
+        <g transform="translate(262 262) scale(1.18)" fill="#a5808a"><path d="M32 13H52A8 8 0 0 1 60 21V43A8 8 0 0 1 52 51H32V43H35.5V28H46V21.5H32ZM32 13H12A8 8 0 0 0 4 21V43A8 8 0 0 0 12 51H32V47.5H12A4.5 4.5 0 0 1 7.5 43V21A4.5 4.5 0 0 1 12 16.5H32ZM32 21.5H18V28H28.5V43H32Z"/></g>
         <circle cx="300" cy="300" r="268" fill="none" stroke="url(#rim)" stroke-width="42"/>
-        <path d="M64 178A265 265 0 0 1 236 42" fill="none" stroke="#f0a78a" stroke-opacity=".45" stroke-width="3"/>
+        <path d="M64 178A265 265 0 0 1 236 42" fill="none" stroke="#f4eff1" stroke-opacity=".4" stroke-width="3"/>
       </svg>
 
       <div class="display">
@@ -104,18 +105,18 @@
           <div class="handle" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></div>
           <input id="wipe" type="range" min="0" max="100" value="58" aria-label="Перевести экран машины с китайского на русский">
         </div>
-        <p class="hint">Потяните по экрану, чтобы перевести его</p>
+        <p class="hint" id="hint">Потяните по экрану, чтобы перевести его</p>
       </div>
     </div>
   </section>
 
   <section class="services wrap" id="services">
-    <h2>Четыре вещи, которые мы меняем в машине</h2>
+    <div class="grid"><h2>Четыре вещи, которые мы меняем в машине</h2></div>
     <dl>
-      <div><dt><span lang="zh-CN" aria-hidden="true">语言</span>Русификация</dt><dd>Меню, настройки, климат и подсказки на экране становятся русскими. Вы сразу понимаете, что включаете.</dd></div>
-      <div><dt><span lang="zh-CN" aria-hidden="true">助手</span>ИИ-помощник</dt><dd>Добавляем в машину помощника, с которым можно говорить по-русски, не отвлекаясь от дороги.</dd></div>
-      <div><dt><span lang="zh-CN" aria-hidden="true">账号</span>Мастер-аккаунт</dt><dd>Передаём главный аккаунт вам. Владельцем в системе машины будете вы, а не прежний хозяин из Китая.</dd></div>
-      <div><dt><span lang="zh-CN" aria-hidden="true">网络</span>Пайка SIM-карты</dt><dd>Ставим SIM-карту в саму машину, чтобы интернет работал стабильно и его не приходилось раздавать с телефона.</dd></div>
+      <div class="grid"><dt><span lang="zh-CN" aria-hidden="true">语言</span><b>Русификация</b></dt><dd>Меню, настройки, климат и подсказки на экране становятся русскими. Вы сразу понимаете, что включаете.</dd></div>
+      <div class="grid"><dt><span lang="zh-CN" aria-hidden="true">助手</span><b>ИИ-помощник</b></dt><dd>Добавляем в машину помощника, с которым можно говорить по-русски, не отвлекаясь от дороги.</dd></div>
+      <div class="grid"><dt><span lang="zh-CN" aria-hidden="true">账号</span><b>Мастер-аккаунт</b></dt><dd>Передаём главный аккаунт вам. Владельцем в системе машины будете вы, а не прежний хозяин из Китая.</dd></div>
+      <div class="grid"><dt><span lang="zh-CN" aria-hidden="true">网络</span><b>Пайка SIM-карты</b></dt><dd>Ставим SIM-карту в саму машину, чтобы интернет работал стабильно и его не приходилось раздавать с телефона.</dd></div>
     </dl>
   </section>
 
@@ -140,19 +141,19 @@
 
   <section class="steps wrap" id="steps">
     <h2>Как это проходит</h2>
-    <ol>
-      <li><h3>Вы пишете нам</h3><p>Присылаете марку, модель, год и, если можете, фото экрана.</p></li>
-      <li><h3>Мы называем цену</h3><p>Смотрим, что доступно для вашей версии, и договариваемся о времени.</p></li>
-      <li><h3>Делаем работу</h3><p>Вы приезжаете в Бишкеке, мы ставим всё, о чём договорились.</p></li>
-      <li><h3>Проверяем вместе</h3><p>Проходим по меню, аккаунту и связи, прежде чем вы уедете.</p></li>
+    <ol class="grid">
+      <li style="--i:0"><h3>Вы пишете нам</h3><p>Присылаете марку, модель, год и, если можете, фото экрана.</p></li>
+      <li style="--i:1"><h3>Мы называем цену</h3><p>Смотрим, что доступно для вашей версии, и договариваемся о времени.</p></li>
+      <li style="--i:2"><h3>Делаем работу</h3><p>Вы приезжаете в Бишкеке, мы ставим всё, о чём договорились.</p></li>
+      <li style="--i:3"><h3>Проверяем вместе</h3><p>Проходим по меню, аккаунту и связи, прежде чем вы уедете.</p></li>
     </ol>
   </section>
 
   <section class="request" id="request">
-    <div class="wrap">
+    <div class="wrap grid">
       <div class="request-head">
         <h2>Соберите заявку</h2>
-        <p>Отметьте, что нужно, и отправьте готовое сообщение в WhatsApp. Сайт ничего не сохраняет.</p>
+        <p class="lead">Отметьте, что нужно, и отправьте готовое сообщение в WhatsApp. Сайт ничего не сохраняет.</p>
       </div>
       <form id="form">
         <fieldset class="seg">
@@ -174,14 +175,14 @@
         </fieldset>
         <div class="send">
           <p class="bubble" id="preview" aria-live="polite"></p>
-          <button class="btn btn-red" type="submit">Отправить в WhatsApp</button>
+          <button class="btn btn-accent" type="submit">Отправить в WhatsApp</button>
           <noscript><p>Напишите нам: <a href="https://wa.me/996707762555">Changan</a> или <a href="https://wa.me/996771025211">Li Auto</a>.</p></noscript>
         </div>
       </form>
     </div>
   </section>
 
-  <section class="faq wrap" id="faq">
+  <section class="faq wrap grid" id="faq">
     <h2>Частые вопросы</h2>
     <div>
       <details open><summary>Сколько это стоит?</summary><p>Цена зависит от марки, модели, года и набора услуг. Пришлите заявку, и мы назовём сумму до записи.</p></details>
@@ -195,9 +196,9 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo-light.svg" alt="Tilmech" width="232" height="58" loading="lazy">
-    <p class="name">«Тилмеч» по-кыргызски значит «переводчик». Мы переводим машины.</p>
-    <div class="contacts">
+    <img src="assets/logo-light.svg" alt="Tilmech" width="216" height="54" loading="lazy">
+    <p class="name lead">«Тилмеч» по-кыргызски значит «переводчик». Мы переводим машины.</p>
+    <div class="contacts grid">
       <p>Changan<a href="https://wa.me/996707762555">+996 707 762 555</a><a href="https://www.instagram.com/changan.bishkek/">@changan.bishkek</a></p>
       <p>Li Auto<a href="https://wa.me/996771025211">+996 771 025 211</a><a href="https://www.instagram.com/lixiang.bishkek/">@lixiang.bishkek</a></p>
       <p>Город<span>Бишкек, Кыргызстан</span></p>
