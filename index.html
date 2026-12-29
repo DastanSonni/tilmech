@@ -76,36 +76,78 @@
 
       <div class="display">
         <div class="screen" id="screen">
+          <input id="wipe" type="range" min="0" max="100" value="58" aria-label="Перевести экран машины с китайского на русский">
           <div class="ui" id="ui-ru">
-            <div class="ui-bar"><span>18:42</span><span data-zh="比什凯克">Бишкек</span><span data-zh="网络已连接">Интернет подключён</span></div>
+            <div class="ui-bar"><span>18:42</span><span data-zh="比什凯克">Бишкек</span><span data-zh="网络已连接">На связи</span></div>
             <ul class="ui-menu">
-              <li class="on"><svg viewBox="0 0 24 24"><path d="M12 3l7 17-7-4-7 4z"/></svg><span data-zh="导航">Навигация</span></li>
-              <li><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-zh="音乐">Музыка</span></li>
-              <li><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg><span data-zh="空调">Климат</span></li>
-              <li><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.5-5.5h13L21 12v4zM5 16v3M19 16v3M4 12h16"/></svg><span data-zh="车辆">Автомобиль</span></li>
-              <li><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span data-zh="设置">Настройки</span></li>
+              <li><button type="button" data-tab="nav" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 17-7-4-7 4z"/></svg><span data-zh="导航">Навигация</span></button></li>
+              <li><button type="button" data-tab="music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span data-zh="音乐">Музыка</span></button></li>
+              <li><button type="button" data-tab="climate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg><span data-zh="空调">Климат</span></button></li>
+              <li><button type="button" data-tab="car" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.5-5.5h13L21 12v4zM5 16v3M19 16v3M4 12h16"/></svg><span data-zh="车辆">Автомобиль</span></button></li>
+              <li><button type="button" data-tab="settings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span data-zh="设置">Настройки</span></button></li>
             </ul>
-            <div class="ui-map">
+            <div class="ui-main">
+            <div class="panel ui-map" data-panel="nav">
               <svg viewBox="0 0 520 330" preserveAspectRatio="xMidYMid slice">
                 <g class="blocks"><path d="M-10 40L540 10M-10 118L540 92M-10 268L540 246M-10 330L540 312M60-10L84 340M168-10L190 340M392-10L410 340M486-10L502 340"/></g>
                 <path class="river" d="M-10 225C90 190 130 250 230 222S400 160 540 190"/>
                 <path class="avenue" d="M-10 196L540 168M282-10L300 340"/>
-                <path class="route" d="M297 292L291 181L410 175L402 62"/>
-                <circle class="dest" cx="402" cy="62" r="8"/>
-                <path class="car" d="M297 276l13 30-13-7-13 7z"/>
+                <path class="route" d="M295 250L291 181L410 175L403 78"/>
+                <circle class="dest" cx="403" cy="78" r="8"/>
+                <path class="car" d="M295 232l13 30-13-7-13 7z"/>
               </svg>
               <div class="turn"><svg viewBox="0 0 24 24"><path d="M6 21v-9a3 3 0 013-3h10M14 4l5 5-5 5"/></svg><p><b data-zh="800米后右转">Через 800 м направо</b><span data-zh="楚河大街">Проспект Чуй</span></p></div>
+              <p class="eta"><b data-zh="12 分钟">12 мин</b><span data-zh="4.8 公里">4,8 км</span></p>
+            </div>
+            <div class="panel ui-music" data-panel="music" hidden>
+              <div class="cover"></div>
+              <p><b data-out="track">Дорога на Иссык-Куль</b><span data-zh="歌单：山路">Плейлист «В горы»</span></p>
+              <div class="bar"><i></i></div>
+              <div class="keys">
+                <button type="button" data-do="prev" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button>
+                <button type="button" data-do="play" class="main" aria-label="Играть" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
+                <button type="button" data-do="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
+              </div>
+            </div>
+            <div class="panel ui-climate" data-panel="climate" hidden>
+              <div class="temp">
+                <button type="button" data-do="cooler" aria-label="Холоднее"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <p><b data-out="temp">22°</b><span data-zh="车内温度">В салоне</span></p>
+                <button type="button" data-do="warmer" aria-label="Теплее"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <div class="toggles">
+                <button type="button" data-do="auto" aria-pressed="true"><span data-zh="自动">Авто</span></button>
+                <button type="button" data-do="fan"><span data-zh="风量">Обдув</span><b data-out="fan">2</b></button>
+                <button type="button" data-do="glass" aria-pressed="false"><span data-zh="除雾">Стёкла</span></button>
+              </div>
+            </div>
+            <div class="panel ui-car" data-panel="car" hidden>
+              <div class="tyres">
+                <p><b>2,5</b><span data-zh="巴">бар</span></p><p><b>2,5</b><span data-zh="巴">бар</span></p>
+                <svg viewBox="0 0 240 104" aria-hidden="true"><path class="tyre" d="M44 9h30M166 9h30M44 95h30M166 95h30"/><path class="body" d="M34 14H188C218 14 232 30 232 52S218 90 188 90H34C16 90 8 78 8 52S16 14 34 14Z"/><path d="M160 24C172 40 172 64 160 80L136 74V30ZM52 26C44 42 44 62 52 78L72 73V31ZM80 24H128M80 80H128M222 30l-12-6M222 74l-12 6"/></svg>
+                <p><b>2,5</b><span data-zh="巴">бар</span></p><p><b>2,4</b><span data-zh="巴">бар</span></p>
+              </div>
+              <div class="toggles">
+                <button type="button" data-do="lock" aria-pressed="true"><span data-zh="车门">Двери</span><b data-out="lock">закрыты</b></button>
+                <button type="button" data-do="trunk" aria-pressed="false"><span data-zh="后备箱">Багажник</span><b data-out="trunk">закрыт</b></button>
+              </div>
+            </div>
+            <div class="panel ui-settings" data-panel="settings" hidden>
+              <div><span data-zh="语言">Язык</span><p class="lang"><button type="button" data-do="ru">Русский</button><button type="button" data-do="zh" lang="zh-CN">中文</button></p></div>
+              <div><span data-zh="语音助手">Помощник</span><b data-zh="说中文">По-русски</b></div>
+              <div><span data-zh="账号">Аккаунт</span><b data-zh="已登录">Подключён</b></div>
+              <div><span data-zh="网络">Связь</span><b>4G</b></div>
+            </div>
             </div>
             <div class="ui-side">
               <p class="tile"><span data-zh="剩余续航">Запас хода</span><b data-zh="612 公里">612 км</b></p>
-              <p class="tile"><span data-zh="座椅加热">Подогрев</span><b data-zh="已开启">Включён</b></p>
-              <p class="tile say"><span data-zh="语音助手">Помощник</span><b data-zh="你好，想去哪儿？">Слушаю вас. Куда едем?</b></p>
+              <button type="button" class="tile" data-do="heat" aria-pressed="true"><span data-zh="座椅加热">Подогрев</span><b data-out="heat">Включён</b></button>
+              <p class="tile say"><span data-zh="语音助手">Помощник</span><b data-out="say" aria-live="polite">Слушаю вас. Куда едем?</b></p>
             </div>
           </div>
           <div class="handle" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></i></div>
-          <input id="wipe" type="range" min="0" max="100" value="58" aria-label="Перевести экран машины с китайского на русский">
         </div>
-        <p class="hint" id="hint">Потяните по экрану, чтобы перевести его</p>
+        <p class="hint" id="hint">Потяните ползунок, чтобы перевести экран. Меню тоже работает</p>
       </div>
     </div>
   </section>
